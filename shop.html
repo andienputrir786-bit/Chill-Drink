@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chill & Drink - Shop">
+<title>Chill & Drink — Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root{--cream:#f8f5ef;--ink:#26352e;--green:#536b56;--sage:#dce5d8;--orange:#d98d61;--muted:#777d74}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1160px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e8e2d8}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-family:'Playfair Display',serif;font-size:25px;font-weight:700;letter-spacing:-.7px}.logo span{color:var(--orange)}
+    nav{display:flex;align-items:center;gap:25px;font-size:13px;color:#536057}nav a:hover{color:var(--orange)}
+    .cart-btn,.btn{border:0;border-radius:30px;padding:12px 19px;background:var(--green);color:white;font-weight:600}.cart-btn{background:#e8eee5;color:var(--ink);white-space:nowrap}.cart-count{display:inline-grid;place-items:center;background:var(--orange);color:white;border-radius:50%;width:20px;height:20px;margin-left:5px;font-size:11px}
+    .menu-toggle{display:none;background:none;border:0;font-size:24px;color:var(--ink)}
+    section{scroll-margin-top:85px}.hero{padding:56px 0 72px}.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:55px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:11px;color:var(--orange);font-weight:700}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(42px,6vw,72px);line-height:1.08;margin:18px 0}.hero p,.intro{color:var(--muted);line-height:1.8;max-width:490px}.hero-actions{display:flex;gap:12px;margin-top:28px;align-items:center}.btn.secondary{background:transparent;color:var(--ink);border:1px solid #c9d1c6}
+    .hero-photo{height:510px;border-radius:48% 48% 18px 18px;overflow:hidden;position:relative}.hero-photo img{width:100%;height:100%;object-fit:cover}.photo-note{position:absolute;bottom:20px;left:20px;background:rgba(248,245,239,.92);padding:13px 18px;border-radius:14px;font-size:12px}
+    .section{padding:85px 0}.section-head{text-align:center;margin:0 auto 42px;max-width:620px}.section-head h2{font-size:clamp(34px,4vw,48px);margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-photo{height:430px;border-radius:18px;overflow:hidden}.about-photo img{width:100%;height:100%;object-fit:cover}.about-copy h2{font-size:45px;line-height:1.15;margin:12px 0}.about-copy p{color:var(--muted);line-height:1.85}.values{display:flex;gap:25px;margin-top:26px}.value strong{display:block;font-family:'Playfair Display',serif;font-size:25px}.value small{color:var(--muted)}
+    .shop{background:#eef1e9}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #26352e0b}.product img{width:100%;height:250px;object-fit:cover;display:block}.product-info{padding:19px}.product-info h3{font-size:23px;margin:0 0 7px}.product-info p{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:700;color:var(--green)}.add{border:0;border-radius:25px;padding:10px 14px;background:var(--sage);color:var(--ink);font-weight:700;font-size:12px}.add:hover{background:var(--green);color:white}
+    .gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:15px}.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:15px}.gallery-grid img:first-child{grid-row:span 2}
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.post{background:white;border-radius:16px;overflow:hidden}.post img{width:100%;height:210px;object-fit:cover}.post div{padding:20px}.post small{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:10px}.post h3{font-size:23px;margin:10px 0}.post p{color:var(--muted);font-size:13px;line-height:1.7}
+    .contact{background:var(--sage)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.contact h2{font-size:48px;margin:10px 0}.contact p{color:#5f6d60;line-height:1.8}.contact-card{background:var(--cream);padding:28px;border-radius:18px}.contact-card p{margin:8px 0}.contact-card strong{display:block;margin-top:18px}
+    footer{padding:30px 0;background:#26352e;color:#f8f5ef}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-inner p{font-size:12px;color:#c6cec4}
+    .overlay{display:none;position:fixed;inset:0;background:#14201877;z-index:40}.overlay.show{display:block}.cart-panel{position:fixed;right:-440px;top:0;height:100%;width:min(420px,92vw);background:var(--cream);z-index:50;padding:25px;transition:right .3s;display:flex;flex-direction:column}.cart-panel.open{right:0}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd8ce;padding-bottom:15px}.cart-head h2{margin:0;font-size:28px}.close{border:0;background:none;font-size:27px}.cart-items{flex:1;overflow:auto;padding:12px 0}.cart-item{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e5dfd5}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:10px}.cart-item strong{font-size:14px}.cart-item small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{border:0;background:var(--sage);border-radius:50%;width:23px;height:23px}.remove{border:0;background:none;color:#a35d48;font-size:11px}.cart-total{display:flex;justify-content:space-between;font-weight:700;padding:18px 0}.checkout{width:100%;padding:15px;border:0;border-radius:30px;background:#25a45a;color:white;font-weight:700}.empty{text-align:center;color:var(--muted);padding:50px 10px}
+    @media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid #e8e2d8}nav.show{display:flex}.menu-toggle{display:block}.nav{height:68px}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.hero{padding-top:30px}.hero-photo{height:380px}.products,.blog-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 190px}.gallery-grid img:first-child{grid-row:auto}.gallery-grid img:last-child{display:none}.section{padding:65px 0}}
+    @media(max-width:520px){.products,.blog-grid{grid-template-columns:1fr}.product img{height:260px}.hero-photo{height:320px}.values{gap:15px}.gallery-grid{grid-template-rows:150px 150px}.footer-inner{align-items:flex-start;flex-direction:column}.contact h2{font-size:39px}}
+  
+/* Multi-page navigation: only the selected page is shown at a time. */
+nav a:hover { color: var(--orange); }
+.page-extra { padding: 58px 0; background: #eef2eb; }
+.page-extra h2 { font: 600 34px 'Playfair Display',serif; margin: 8px 0 14px; }
+.page-extra p, .page-extra li { color: var(--muted); line-height: 1.85; }
+.extra-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:25px; }
+.extra-card { background:white; padding:22px; border-radius:15px; }
+.extra-card h3 { font:600 21px 'Playfair Display',serif; margin:8px 0; }
+@media(max-width:700px){.extra-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Chill<span>&</span>Drink.</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a class="active" href="shop.html">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">Keranjang <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="section shop" id="shop">
+<div class="wrap"><div class="section-head"><div class="eyebrow">Our favorites</div><h2>Find your favorite sip</h2><p>Pilih minuman yang kamu suka. Tekan tombol beli untuk memasukkannya ke keranjang.</p></div>
+<div class="products" id="productList">
+<article class="product"><img alt="Fresh milk chocolate" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Fresh Milk Chocolate</h3><p>Susu lembut dengan rasa cokelat yang rich dan nikmat.</p><div class="product-bottom"><span class="price">Rp18.000</span><button class="add" onclick="addToCart(0)">+ Beli</button></div></div></article>
+<article class="product"><img alt="Iced coffee" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Ice Coffee Milk</h3><p>Kopi susu dingin dengan rasa creamy dan seimbang.</p><div class="product-bottom"><span class="price">Rp20.000</span><button class="add" onclick="addToCart(1)">+ Beli</button></div></div></article>
+<article class="product"><img alt="Strawberry drink" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Strawberry Fresh</h3><p>Perpaduan rasa stroberi yang manis dan menyegarkan.</p><div class="product-bottom"><span class="price">Rp17.000</span><button class="add" onclick="addToCart(2)">+ Beli</button></div></div></article>
+<article class="product"><img alt="Matcha latte" src="https://images.unsplash.com/photo-1513558161293-cdailyc?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Matcha Latte</h3><p>Matcha dengan susu creamy untuk teman bersantai.</p><div class="product-bottom"><span class="price">Rp21.000</span><button class="add" onclick="addToCart(3)">+ Beli</button></div></div></article>
+<article class="product"><img alt="Lemon drink" src="https://images.unsplash.com/photo-1543255006-d6395b6f1171?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Fresh Lemon Tea</h3><p>Teh lemon segar dengan sentuhan rasa citrus.</p><div class="product-bottom"><span class="price">Rp15.000</span><button class="add" onclick="addToCart(4)">+ Beli</button></div></div></article>
+<article class="product"><img alt="Iced tea" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="product-info"><h3>Peach Tea</h3><p>Teh dengan aroma buah peach yang ringan dan harum.</p><div class="product-bottom"><span class="price">Rp16.000</span><button class="add" onclick="addToCart(5)">+ Beli</button></div></div></article>
+</div>
+</div>
+<div class="page-extra"><div class="wrap"><div class="section-head"><div class="eyebrow">Easy ordering</div><h2>How to order</h2><p>Belanja minuman favoritmu hanya dengan beberapa langkah.</p></div><div class="extra-grid"><div class="extra-card"><h3>1. Pilih produk</h3><p>Tekan tombol Beli pada produk yang ingin dipesan. Produk akan masuk ke keranjang.</p></div><div class="extra-card"><h3>2. Periksa keranjang</h3><p>Buka keranjang untuk mengubah jumlah produk, menghapus item, dan melihat total pesanan.</p></div><div class="extra-card"><h3>3. Checkout WhatsApp</h3><p>Tekan tombol checkout. Rincian pesanan akan dikirim ke WhatsApp toko untuk konfirmasi.</p></div></div></div></div>
+</section>
+</main>
+
+<footer><div class="wrap footer-inner">
+<a class="logo" href="index.html">Chill<span>&</span>Drink.</a>
+<p>© 2026 Chill &amp; Drink. Made for happy moments.</p>
+<p>Fresh drinks, good days.</p>
+</div></footer>
+
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Keranjang belanja">
+  <div class="cart-head"><h2>Keranjang</h2><button class="close" onclick="closeCart()" aria-label="Tutup">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty">Keranjangmu masih kosong.</div></div>
+  <div class="cart-total"><span>Total</span><span id="cartTotal">Rp0</span></div>
+  <button class="checkout" onclick="checkoutWhatsApp()">Pesan via WhatsApp</button>
+</aside>
+
+
+<script>
+const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WhatsApp toko (kode negara 62).
+const products = [
+ {name:"Fresh Milk Chocolate",price:18000,image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=200&q=80"},
+ {name:"Ice Coffee Milk",price:20000,image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80"},
+ {name:"Strawberry Fresh",price:17000,image:"https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=200&q=80"},
+ {name:"Matcha Latte",price:21000,image:"https://images.unsplash.com/photo-1513558161293-cdailyc?auto=format&fit=crop&w=200&q=80"},
+ {name:"Fresh Lemon Tea",price:15000,image:"https://images.unsplash.com/photo-1543255006-d6395b6f1171?auto=format&fit=crop&w=200&q=80"},
+ {name:"Peach Tea",price:16000,image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=200&q=80"}
+];
+const cartItems = {};
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+function addToCart(index){cartItems[index]=(cartItems[index]||0)+1;renderCart();openCart();}
+function changeQty(index,delta){cartItems[index]=(cartItems[index]||0)+delta;if(cartItems[index]<=0)delete cartItems[index];renderCart();}
+function renderCart(){
+ const entries=Object.entries(cartItems);let count=0,total=0;
+ entries.forEach(([i,q])=>{count+=q;total+=products[i].price*q;});
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=rupiah(total);
+ const area=document.getElementById("cartItems");
+ if(!entries.length){area.innerHTML='<div class="empty">Keranjangmu masih kosong.<br>Yuk, pilih minuman favoritmu!</div>';return;}
+ area.innerHTML=entries.map(([i,q])=>`<div class="cart-item"><img src="${products[i].image}" alt=""><div><strong>${products[i].name}</strong><small>${rupiah(products[i].price)} / item</small><div class="qty"><button onclick="changeQty(${i},-1)">−</button><span>${q}</span><button onclick="changeQty(${i},1)">+</button></div></div><button class="remove" onclick="changeQty(${i},-${q})">Hapus</button></div>`).join("");
+}
+function openCart(){document.getElementById("cartPanel").classList.add("open");document.getElementById("overlay").classList.add("show");}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("overlay").classList.remove("show");}
+function checkoutWhatsApp(){
+ const entries=Object.entries(cartItems);
+ if(!entries.length){alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");return;}
+ let total=0;
+ const lines=entries.map(([i,q])=>{const p=products[i],sub=p.price*q;total+=sub;return `- ${p.name} x${q} = ${rupiah(sub)}`;});
+ const message=`Halo Chill & Drink, saya ingin memesan:%0A${encodeURIComponent(lines.join("\n"))}%0A%0ATotal: ${encodeURIComponent(rupiah(total))}%0A%0ANama:%0AAlamat pengantaran:%0AMetode pembayaran:`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,"_blank");
+}
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("show"));
+</script>
+
+</body>
+</html>
